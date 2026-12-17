@@ -4,9 +4,9 @@
 
 **Izmeryalka** combines an optical tachometer, a digital measuring wheel and a laser rangefinder. Developed on a tight schedule as a college course project, it uses a single ATmega328P to handle all three measurement methods and display the results on one OLED screen.
 
-In a woodworking shop, the wheel can measure stock length while the rangefinder helps with room layout. In a teaching lab, the meter can be used to compare shaft speed with linear surface speed. Potential manufacturing applications include measuring drive speed without contact and tracking the length of material fed through a machine.
+Izmeryalka can be used anywhere length, distance or rotational speed needs to be measured, from woodworking shops to research labs. The rechargeable battery lets users move freely while taking measurements.
 
-> **Under development.** An external MPU-6050 module is planned for the electronic level.
+> **Under development.**
 
 <p align="center">
   <a href="assets/pcb-perspective.png"><img src="assets/pcb-perspective.png" width="840" alt="Oblique CAD view of the board with the OLED and breakaway modules"></a>
