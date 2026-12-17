@@ -4,7 +4,7 @@
 
 > **Under development.**
 
-The ATmega328P handheld meter combines a reflective tachometer, a measuring wheel encoder, a laser rangefinder and a two-axis level. All four modes share an OLED display, a joystick and a measurement log.
+The design includes a reflective tachometer, a measuring wheel encoder, a laser rangefinder and a two-axis level. The four modes share an OLED display, a joystick and a measurement log.
 
 This portfolio highlights selected aspects of the circuitry, PCB layout and firmware.
 
@@ -35,7 +35,7 @@ A slot between the emitter and receiver accepts the baffle. The encoder board is
 | TACHO | Shaft speed | The optical head detects each passing mark. The meter accounts for the number of marks per revolution. |
 | ENC | Wheel speed, surface speed and travel | The slotted disk produces a pulse train. Pulse frequency gives speed and the accumulated count gives travel. |
 | DIST | Distance | The VL53L1X measures the round-trip time of light reflected by the target. |
-| LEVEL | Pitch and roll | A complementary filter combines accelerometer and gyroscope readings from the MPU-6050. |
+| LEVEL | Pitch and roll | Designed for the MPU-6050. [Hardware testing pending](docs/improvements_EN.md). |
 
 A short joystick press freezes the reading (HOLD). Moving the joystick up saves a record to EEPROM. The `LOG` command exports the log over USB as CSV.
 
@@ -46,6 +46,7 @@ A short joystick press freezes the reading (HOLD). Moving the joystick up saves 
 - **[Circuit design](docs/hardware_EN.md)**. USB and battery power paths, independent optical thresholds, I²C level shifting and USB–UART backfeed protection.
 - **[PCB layout](docs/pcb_EN.md)**. Placement on both sides, separation of the optical front end from the switching converter and routing around the ATmega328P.
 - **[Firmware](docs/firmware_EN.md)**. Timing across multiple Timer1 overflows and an OLED page buffer that saves 896 bytes of SRAM.
+- **[First PCB revision and next steps](docs/improvements_EN.md)**. Sensor mounting, filter capacitors, test points and diagnostics.
 
 ## Source files
 

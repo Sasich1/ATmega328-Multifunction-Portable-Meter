@@ -49,7 +49,9 @@ Page rendering frees **896 bytes** for the stack, sensor data and measurement st
 
 ## Controls, sensors and measurement log
 
-The main loop polls the joystick, takes measurements and refreshes the display at separate intervals. In level mode, the complementary filter uses the gyroscope to follow rapid rotation and the accelerometer to provide a gravity reference at rest. Linear acceleration can bias the tilt estimate during motion. [Analog Devices AN-1057](https://www.analog.com/en/resources/app-notes/2020/07/22/16/49/an-1057.html)
+The main loop polls the joystick, takes measurements and refreshes the display at separate intervals.
+
+**Level.** [Hardware testing is pending](improvements_EN.md). The proposed complementary filter uses the gyroscope to follow rapid rotation and the accelerometer to provide a gravity reference at rest. Linear acceleration can bias the tilt estimate during motion. [Analog Devices AN-1057](https://www.analog.com/en/resources/app-notes/2020/07/22/16/49/an-1057.html)
 
 **Rangefinder.** The firmware reads the VL53L1X through [Pololu’s library](https://github.com/pololu/vl53l1x-arduino). The [STMicroelectronics datasheet](https://www.st.com/resource/en/datasheet/vl53l1x.pdf) covers time-of-flight ranging and the field of view.
 
