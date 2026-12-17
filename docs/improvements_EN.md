@@ -18,7 +18,13 @@ The `LEVEL` mode has not yet been tested on this board. The overview shows an ex
 
 ### Input and output filter capacitors
 
-The schematic specifies 22 µF electrolytic capacitors for both filters. Ceramic capacitor footprints were selected by mistake during layout. The first board was assembled with 10 µF ceramic capacitors instead.
+C4 and C5 filter the input of the MT3608 boost converter. C6 filters its output. The schematic calls for three 22 µF electrolytic capacitors, but the PCB footprints were selected for ceramic chips. The first board was assembled with 10 µF ceramic capacitors in all three positions.
+
+| First board · 3D render | Original design intent · concept sketch |
+| :---: | :---: |
+| <a href="../assets/mt3608-detail.png"><img src="../assets/mt3608-detail.png" width="390" alt="First board · 3D render (MT3608)"></a> | <a href="../assets/mt3608-concept.webp"><img src="../assets/mt3608-concept.webp" width="390" alt="Original design intent · concept sketch (MT3608)"></a> |
+
+*The sketch illustrates one possible arrangement of SMD electrolytic capacitors. Package sizes and spacing are illustrative only.*
 
 Two properties matter here. DC bias can reduce the effective capacitance of multilayer ceramic capacitors. Some regulators are also sensitive to equivalent series resistance (ESR). Assessing the effect on ripple and stability requires the specific component data and measurements under load.
 
