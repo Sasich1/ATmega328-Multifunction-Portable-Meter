@@ -2,7 +2,9 @@
 
 [Русский](README.md) · **English**
 
-**Izmeryalka** combines an optical tachometer, a digital measuring wheel and a laser rangefinder in one handheld instrument. The ATmega328P microcontroller measures the time between pulses, reads the sensors and displays the results on an OLED screen.
+**Izmeryalka** combines an optical tachometer, a digital measuring wheel and a laser rangefinder. Developed on a tight schedule as a college course project, it uses a single ATmega328P to handle all three measurement methods and display the results on one OLED screen.
+
+In a woodworking shop, the wheel can measure stock length while the rangefinder helps with room layout. In a teaching lab, the meter can be used to compare shaft speed with linear surface speed. Potential manufacturing applications include measuring drive speed without contact and tracking the length of material fed through a machine.
 
 > **Under development.** An external MPU-6050 module is planned for the electronic level.
 
