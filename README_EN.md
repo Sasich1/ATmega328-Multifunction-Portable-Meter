@@ -1,12 +1,10 @@
-# ATmega328P multifunction handheld meter
+# Izmeryalka (Измерялка) | Multifunction handheld meter
 
 [Русский](README.md) · **English**
 
-> **Under development.**
+**Izmeryalka** combines an optical tachometer, a digital measuring wheel and a laser rangefinder in one handheld instrument. The ATmega328P microcontroller measures the time between pulses, reads the sensors and displays the results on an OLED screen.
 
-The design includes a reflective tachometer, a measuring wheel encoder, a laser rangefinder and a two-axis level. The four modes share an OLED display, a joystick and a measurement log.
-
-This portfolio highlights selected aspects of the circuitry, PCB layout and firmware.
+> **Under development.** An external MPU-6050 module is planned for the electronic level.
 
 <p align="center">
   <a href="assets/pcb-perspective.png"><img src="assets/pcb-perspective.png" width="840" alt="Oblique CAD view of the board with the OLED and breakaway modules"></a>
@@ -14,7 +12,7 @@ This portfolio highlights selected aspects of the circuitry, PCB layout and firm
 
 *Altium Designer 3D model viewed from the display side. The sensor end is at the top. Three breakaway sections run along the bottom edge.*
 
-> **(INSERT PHOTO OF THE ASSEMBLED PCB)**
+> **(ADD PHOTO OF THE ASSEMBLED PCB FROM THE COMPONENT SIDE)**
 
 ## One panel, four parts
 
@@ -33,13 +31,13 @@ A slot between the emitter and receiver accepts the baffle. The encoder board is
 | Mode | Measurement | How it works |
 | --- | --- | --- |
 | TACHO | Shaft speed | The optical head detects each passing mark. The meter accounts for the number of marks per revolution. |
-| ENC | Wheel speed, surface speed and travel | The slotted disk produces a pulse train. Pulse frequency gives speed and the accumulated count gives travel. |
+| [ENC](docs/hardware_EN.md#wheel) | Wheel speed, surface speed and travel | The slotted disk produces a pulse train. Pulse frequency gives speed and the accumulated count gives travel. |
 | DIST | Distance | The VL53L1X measures the round-trip time of light reflected by the target. |
 | LEVEL | Pitch and roll | An [external MPU-6050 module](docs/improvements_EN.md#mpu) is planned for the first board. Hardware testing is pending. |
 
 A short joystick press freezes the reading (HOLD). Moving the joystick up saves a record to EEPROM. The `LOG` command exports the log over USB as CSV.
 
-> **(INSERT PHOTO OF THE METER IN OPERATION)**
+> **(ADD PHOTO OF THE METER IN DIST MODE WITH THE OLED READING AND TARGET IN VIEW)**
 
 ## Selected engineering solutions
 

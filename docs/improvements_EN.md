@@ -16,15 +16,21 @@ The `LEVEL` mode has not yet been tested on this board. The overview shows an ex
 
 [InvenSense, MPU-6000/MPU-6050 Product Specification, Rev. 3.4, § 11.2, p. 41, QFN-24 package drawing](https://cdn.sparkfun.com/assets/a/4/6/8/e/MPU_6050.pdf#page=41)
 
+> **(ADD PHOTO OF THE MPU-6050 FOOTPRINT IN CLOSE-UP)**
+
+> **(ADD PHOTO OF THE EXTERNAL MPU-6050 MODULE MOUNTED AND WIRED TO THE FIRST BOARD)**
+
 ### Input and output filter capacitors
 
 C4 and C5 filter the input of the MT3608 boost converter. C6 filters its output. The schematic calls for three 22 µF electrolytic capacitors, but the PCB footprints were selected for ceramic chips. The first board was assembled with 10 µF ceramic capacitors in all three positions.
 
-| First board · 3D render | Original design intent · concept sketch |
+| First board · 3D render | Original filter circuit |
 | :---: | :---: |
-| <a href="../assets/mt3608-detail.png"><img src="../assets/mt3608-detail.png" width="390" alt="First board · 3D render (MT3608)"></a> | <a href="../assets/mt3608-concept.webp"><img src="../assets/mt3608-concept.webp" width="390" alt="Original design intent · concept sketch (MT3608)"></a> |
+| <a href="../assets/mt3608-detail.png"><img src="../assets/mt3608-detail.png" width="390" alt="MT3608, C4, C5, C6"></a> | <a href="../assets/mt3608-filters.svg"><img src="../assets/mt3608-filters.svg" width="390" alt="Input and output filters"></a> |
 
-*The sketch illustrates one possible arrangement of SMD electrolytic capacitors. Package sizes and spacing are illustrative only.*
+*The drawing shows only the filters. C4 and C5 are in parallel at VIN_SW. C6 connects to the 5.1 V output. The converter is shown as a block.*
+
+> **(ADD PHOTO OF THE ASSEMBLED MT3608 SECTION SHOWING C4, C5 AND C6 IN CLOSE-UP)**
 
 Two properties matter here. DC bias can reduce the effective capacitance of multilayer ceramic capacitors. Some regulators are also sensitive to equivalent series resistance (ESR). Assessing the effect on ripple and stability requires the specific component data and measurements under load.
 

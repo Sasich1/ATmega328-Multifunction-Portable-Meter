@@ -28,7 +28,7 @@ VIN_SW feeds the MT3608 boost converter, which supplies the nominal 5.1 V rail. 
 
 [Microchip AN1149, Fig. 2](https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/01149c.pdf#page=2) illustrates the principle of separate paths for charging the battery and powering the load. The example uses a different charger.
 
-> **(INSERT OSCILLOSCOPE CAPTURE OF USB CONNECTION AND DISCONNECTION)**  
+> **(ADD OSCILLOSCOPE CAPTURE OF USB CONNECTION AND DISCONNECTION)**  
 > CH1: USB+ after FU1. CH2: the 5.1 V rail at C6. Capture both transitions under the same load and mark the minimum output voltage during each transition.
 
 <a name="analog"></a>
@@ -53,14 +53,34 @@ When the input rises above the upper threshold, the output transistor pulls the 
 
 [TI SBOA219, p. 1](https://www.ti.com/lit/an/sboa219/sboa219.pdf#page=1) compares the response to a noisy input with and without hysteresis. The [LM393 datasheet, §6.1](https://www.ti.com/lit/ds/symlink/lm393.pdf#page=17) describes the open-collector output stage. R17 and R24 pull the respective outputs high when the transistors turn off.
 
-> **(INSERT OSCILLOSCOPE CAPTURE OF ONE REFLECTIVE MARK PASSING THE SENSOR)**  
+> **(ADD OSCILLOSCOPE CAPTURE OF ONE REFLECTIVE MARK PASSING THE SENSOR)**  
 > CH1: TACHO_SIG at DA4A pin 2. CH2: TACHO_PULSE at pin 1. Show both edges on a common time axis and mark the input voltage at each transition.
+
+> **(ADD PHOTO OF THE TACHOMETER HEAD AND THE REFLECTIVE MARK ON THE SHAFT)**
 
 The reflective method is based on [AlexGyver’s tachometer](https://github.com/AlexGyver/tachometer).
 
-**Encoder channel.** On the [external board](pcb_EN.md#mechanics), a slotted disk interrupts the direct beam in U1. Its signal level differs from that of the reflective head. The second half of the LM393 therefore has its own threshold adjustment R25 and feedback resistor R23. Its output drives INT1. Both channels use the [same timing algorithm](firmware_EN.md#resources).
+<a name="wheel"></a>
 
-> **(INSERT OSCILLOSCOPE CAPTURE OF THE ENCODER SIGNALS)**  
+### Digital measuring wheel
+
+As the meter rolls along a surface, the wheel turns a toothed disk on the same axle. The rim passes through optical sensor U1 on the [breakaway encoder board](pcb_EN.md#mechanics). Each slot lets infrared light from the LED reach the phototransistor (PT). The next tooth blocks the beam.
+
+![Measuring wheel, two disk positions in the sensor and ENC_PULSE waveform](../assets/encoder-en.svg)
+
+*The red dot on the left marks the beam position. The two views on the right show the beam across the disk. The waveform below is illustrative.*
+
+Comparator DA4B converts changes in `ENC_SIG` into `ENC_PULSE` pulses at INT1. Each passing tooth produces one count. R25 sets the threshold and R23 provides hysteresis.
+
+**Converting pulses to millimetres.** If the wheel travels a distance `L` per revolution and produces `N` pulses, each pulse represents `L / N`. After `k` pulses, travel is `s = k × L / N`. At pulse frequency `f`, linear speed is `v = f × L / N`.
+
+For example, a 120 mm circumference and 12 pulses per revolution give 10 mm per pulse. With no slip, 35 pulses represent 350 mm of travel. These values illustrate the calculation. A single channel measures total travel, so rolling backwards also increases the count.
+
+When held against a rotating shaft, the wheel measures its surface speed. [Pulse timing in firmware](firmware_EN.md#resources)
+
+> **(ADD PHOTO OF THE WHEEL ATTACHMENT FROM THE SIDE SHOWING THE AXLE AND DISK IN THE SLOT OF U1)**
+
+> **(ADD OSCILLOSCOPE CAPTURE OF THE ENCODER SIGNALS)**  
 > CH1: ENC_SIG. CH2: ENC_PULSE at INT1. Show several consecutive slots and mark the interval between two rising edges.
 
 <a name="interfaces"></a>
@@ -71,7 +91,7 @@ The reflective method is based on [AlexGyver’s tachometer](https://github.com/
 
 The ninth clock is particularly useful for observing the change of transmitter on SDA. [NXP UM10204, §3.1.6](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=10) defines the ACK and NACK timing.
 
-> **(INSERT OSCILLOSCOPE CAPTURE OF SDA ON BOTH SIDES OF THE LEVEL SHIFTER)**  
+> **(ADD OSCILLOSCOPE CAPTURE OF SDA ON BOTH SIDES OF THE LEVEL SHIFTER)**  
 > CH1: SDA on the AVR side. CH2: SDA on the sensor side. Display the same byte on both channels and label the high levels. Include SCL on a third channel if available to identify ACK.
 
 **UART line.** USB supplies the CH340N bridge. With the cable disconnected, the battery-powered AVR can still hold TX high. A direct connection to RXD could then feed current into the unpowered bridge.

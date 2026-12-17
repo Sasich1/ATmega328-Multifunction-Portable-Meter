@@ -53,6 +53,8 @@ The main loop polls the joystick, takes measurements and refreshes the display a
 
 **Level.** An [external MPU-6050 module](improvements_EN.md#mpu) is planned for the first board. Hardware testing is pending. The proposed complementary filter uses the gyroscope to follow rapid rotation and the accelerometer to provide a gravity reference at rest. Linear acceleration can bias the tilt estimate during motion. [Analog Devices AN-1057](https://www.analog.com/en/resources/app-notes/2020/07/22/16/49/an-1057.html)
 
+> **(ADD PHOTO OF THE LEVEL SCREEN WITH THE SENSOR CONNECTED, BOTH FLAT AND TILTED)**
+
 **Rangefinder.** The firmware reads the VL53L1X through [Pololu’s library](https://github.com/pololu/vl53l1x-arduino). The [STMicroelectronics datasheet](https://www.st.com/resource/en/datasheet/vl53l1x.pdf) covers time-of-flight ranging and the field of view.
 
 **Measurement log.** HOLD freezes the displayed value. A separate save action writes the result to a circular EEPROM log. Once the log is full, each new record replaces the oldest one. The `LOG` command exports records as CSV through the USB–UART bridge. [Microchip AVR101](https://ww1.microchip.com/downloads/en/appnotes/doc2526.pdf) describes how a circular buffer distributes writes across EEPROM locations.

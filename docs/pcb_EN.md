@@ -20,7 +20,7 @@ The main board measures **48 × 134 mm** after separation. The three breakaway s
 
 The panel produces a matched set for each instrument. The same fabrication process forms the electrical connections on two sensor boards and the outline of a mechanical light shield. The baffle requires no separate cutting operation. [Altium’s guide to breakaway tabs](https://resources.altium.com/p/mouse-bites-and-v-scores-how-depanelize-pcbs) explains how the drilled rows define the separation lines.
 
-> **(INSERT CLOSE-UP OF THE THREE BREAKAWAY SECTIONS AND TABS)**
+> **(ADD PHOTO OF THE THREE BREAKAWAY SECTIONS AND TABS IN CLOSE-UP)**
 
 <a name="layout"></a>
 
@@ -32,9 +32,9 @@ The panel produces a matched set for each instrument. The same fabrication proce
 
 *Component side at left, display side at right. Both views keep the sensing end at the top. Open either image to inspect the reference designators.*
 
-> **(INSERT PHOTO OF THE BARE PCB, COMPONENT SIDE)**
+> **(ADD PHOTO OF THE BARE PCB, COMPONENT SIDE)**
 
-> **(INSERT PHOTO OF THE BARE PCB, DISPLAY SIDE)**
+> **(ADD PHOTO OF THE BARE PCB, DISPLAY SIDE)**
 
 **Optical front end.** The slot between HL4 and PD1 accepts the baffle visible at the lower left of the component-side view. Comparator DA4 and threshold trimmers R20 and R25 sit next to the optical head. The switching converter DA2 and inductor L1 sit near the battery, away from the sensitive comparator inputs.
 
