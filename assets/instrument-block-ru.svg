@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="784" viewBox="0 0 930 784" role="img" aria-labelledby="name description">
+<title id="name">Структурная схема портативного измерителя</title><desc id="description">Слева цепи питания от USB и аккумулятора, в центре микроконтроллер, справа измерительные каналы и индикация.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 8 3.5 0 7Z" fill="#222"/></marker></defs>
+<style>.unit{fill:white;stroke:#222;stroke-width:1.55}.wire{fill:none;stroke:#222;stroke-width:1.35}text{fill:#151515;font-family:Arial,Helvetica,sans-serif}</style>
+<rect width="930" height="784" fill="white"/>
+<rect class="unit" x="46" y="27" width="166" height="55"/>
+<text x="129" y="50.5" text-anchor="middle" font-size="17">Разъём micro-USB</text>
+<text x="129" y="68.5" text-anchor="middle" font-size="15">XS1, FU1</text>
+<rect class="unit" x="353" y="27" width="181" height="55"/>
+<text x="443.5" y="50.5" text-anchor="middle" font-size="17">USB–UART</text>
+<text x="443.5" y="68.5" text-anchor="middle" font-size="15">CH340N (DD2)</text>
+<rect class="unit" x="46" y="140" width="166" height="60"/>
+<text x="129" y="157" text-anchor="middle" font-size="17">Контроллер заряда</text>
+<text x="129" y="175" text-anchor="middle" font-size="15">TP4056 (DA1)</text>
+<text x="129" y="193" text-anchor="middle" font-size="15">HL1, HL2</text>
+<rect class="unit" x="46" y="250" width="166" height="54"/>
+<text x="129" y="273" text-anchor="middle" font-size="17">Аккумулятор Li-Pol</text>
+<text x="129" y="291" text-anchor="middle" font-size="15">GB1</text>
+<rect class="unit" x="46" y="353" width="166" height="54"/>
+<text x="129" y="376" text-anchor="middle" font-size="17">Выбор источника</text>
+<text x="129" y="394" text-anchor="middle" font-size="15">VD1, VT1</text>
+<rect class="unit" x="46" y="456" width="166" height="54"/>
+<text x="129" y="479" text-anchor="middle" font-size="17">Ключ нагрузки</text>
+<text x="129" y="497" text-anchor="middle" font-size="15">SA1, VT2, HL3</text>
+<rect class="unit" x="46" y="561" width="166" height="54"/>
+<text x="129" y="584" text-anchor="middle" font-size="17">Преобразователь</text>
+<text x="129" y="602" text-anchor="middle" font-size="15">MT3608 (DA2)</text>
+<rect class="unit" x="46" y="694" width="166" height="54"/>
+<text x="129" y="717" text-anchor="middle" font-size="17">Стабилизатор</text>
+<text x="129" y="735" text-anchor="middle" font-size="15">AMS1117-3.3 (DA3)</text>
+<path class="wire" d="M212 54 H353" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="282" y="48" text-anchor="middle" font-size="14" font-style="italic">D+ / D−</text>
+<text x="282" y="76" text-anchor="middle" font-size="13">Связь с ПК</text>
+<path class="wire" d="M129 82 V140" marker-end="url(#arr)"/>
+<text x="137" y="116" text-anchor="start" font-size="14" font-style="italic">USB+</text>
+<circle cx="129" cy="105" r="2.8"/>
+<path class="wire" d="M129 105 H20 V380 H46" marker-end="url(#arr)"/>
+<path class="wire" d="M129 200 V250" marker-end="url(#arr)"/>
+<path class="wire" d="M129 304 V353" marker-end="url(#arr)"/>
+<text x="138" y="335" text-anchor="start" font-size="14" font-style="italic">BAT+</text>
+<path class="wire" d="M129 407 V456" marker-end="url(#arr)"/>
+<text x="138" y="438" text-anchor="start" font-size="14" font-style="italic">VIN+</text>
+<path class="wire" d="M129 510 V561" marker-end="url(#arr)"/>
+<text x="138" y="542" text-anchor="start" font-size="14" font-style="italic">VIN_SW</text>
+<path class="wire" d="M129 615 V694" marker-end="url(#arr)"/>
+<text x="138" y="659" text-anchor="start" font-size="14" font-style="italic">+5,1 В</text>
+<path class="wire" d="M212 721 H274" marker-end="url(#arr)"/>
+<text x="246" y="711" text-anchor="middle" font-size="14" font-style="italic">+3,3 В</text>
+<text x="278" y="726" text-anchor="start" font-size="14">к датчикам</text>
+<rect class="unit" x="252" y="252" width="116" height="50"/>
+<text x="310" y="273" text-anchor="middle" font-size="17">Делитель</text>
+<text x="310" y="291" text-anchor="middle" font-size="15">R7, R8</text>
+<path class="wire" d="M212 277 H252" marker-end="url(#arr)"/>
+<path class="wire" d="M368 277 H396 V340" marker-end="url(#arr)"/>
+<text x="402" y="309" text-anchor="start" font-size="14" font-style="italic">АЦП</text>
+<rect class="unit" x="635" y="27" width="135" height="62"/>
+<text x="702.5" y="54" text-anchor="middle" font-size="17">ИК-головка</text>
+<text x="702.5" y="72" text-anchor="middle" font-size="15">HL4, PD1</text>
+<rect class="unit" x="784" y="27" width="126" height="62"/>
+<text x="847" y="54" text-anchor="middle" font-size="17">Энкодер</text>
+<text x="847" y="72" text-anchor="middle" font-size="15">ITR9608</text>
+<rect class="unit" x="635" y="166" width="275" height="65"/>
+<text x="772.5" y="194.5" text-anchor="middle" font-size="17">Двухканальный компаратор</text>
+<text x="772.5" y="212.5" text-anchor="middle" font-size="15">LM393 (DA4)</text>
+<path class="wire" d="M703 89 V166" marker-end="url(#arr)"/>
+<path class="wire" d="M847 89 V166" marker-end="url(#arr)"/>
+<text x="696" y="130" text-anchor="end" font-size="14" font-style="italic">TACHO_SIG</text>
+<text x="840" y="130" text-anchor="end" font-size="14" font-style="italic">ENC_SIG</text>
+<rect class="unit" x="363" y="340" width="186" height="320"/>
+<text x="456" y="455" text-anchor="middle" font-size="18">Микроконтроллер</text>
+<text x="456" y="483" text-anchor="middle" font-size="21">ATmega328P-AU</text>
+<text x="456" y="506" text-anchor="middle" font-size="16">DD1, 16 МГц</text>
+<text x="456" y="557" text-anchor="middle" font-size="15">Timer1 / EEPROM</text>
+<path class="wire" d="M485 82 V340" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="494" y="210" text-anchor="start" font-size="14" font-style="italic">UART</text>
+<path class="wire" d="M773 231 V272 H586 V364 H549" marker-end="url(#arr)"/>
+<text x="677" y="265" text-anchor="middle" font-size="14" font-style="italic">INT0, INT1</text>
+<path class="wire" d="M212 588 H363" marker-end="url(#arr)"/>
+<text x="288" y="580" text-anchor="middle" font-size="14" font-style="italic">+5,1 В</text>
+<rect class="unit" x="233" y="440" width="83" height="51"/>
+<text x="274.5" y="461.5" text-anchor="middle" font-size="17">Сброс</text>
+<text x="274.5" y="479.5" text-anchor="middle" font-size="15">SB1</text>
+<path class="wire" d="M316 465 H363" marker-end="url(#arr)"/>
+<text x="338" y="456" text-anchor="middle" font-size="14" font-style="italic">RST</text>
+<rect class="unit" x="710" y="388" width="190" height="52"/>
+<text x="805" y="410" text-anchor="middle" font-size="17">Дисплей OLED</text>
+<text x="805" y="428" text-anchor="middle" font-size="15">128 × 64 (XS2)</text>
+<path class="wire" d="M549 414 H710" marker-end="url(#arr)"/>
+<text x="630" y="407" text-anchor="middle" font-size="14" font-style="italic">I²C</text>
+<rect class="unit" x="710" y="465" width="190" height="52"/>
+<text x="805" y="487" text-anchor="middle" font-size="17">Пьезоизлучатель</text>
+<text x="805" y="505" text-anchor="middle" font-size="15">HA1</text>
+<path class="wire" d="M549 491 H710" marker-end="url(#arr)"/>
+<text x="630" y="484" text-anchor="middle" font-size="14" font-style="italic">ШИМ</text>
+<rect class="unit" x="589" y="555" width="122" height="60"/>
+<text x="650" y="581" text-anchor="middle" font-size="17">Согласование</text>
+<text x="650" y="599" text-anchor="middle" font-size="15">BSS138</text>
+<path class="wire" d="M549 585 H589" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="570" y="577" text-anchor="middle" font-size="14" font-style="italic">I²C</text>
+<rect class="unit" x="763" y="544" width="147" height="55"/>
+<text x="836.5" y="567.5" text-anchor="middle" font-size="17">Дальномер</text>
+<text x="836.5" y="585.5" text-anchor="middle" font-size="15">VL53L1X (DD4)</text>
+<rect class="unit" x="763" y="644" width="147" height="55"/>
+<text x="836.5" y="667.5" text-anchor="middle" font-size="17">Датчик наклона</text>
+<text x="836.5" y="685.5" text-anchor="middle" font-size="15">MPU-6050 (DD3)</text>
+<path class="wire" d="M711 585 H738 V571 H763"/>
+<path class="wire" d="M738 585 V671 H763"/>
+<circle cx="738" cy="585" r="2.8"/>
+<text x="745" y="625" text-anchor="start" font-size="14" font-style="italic">I²C</text>
+<rect class="unit" x="377" y="707" width="157" height="53"/>
+<text x="455.5" y="729.5" text-anchor="middle" font-size="17">Джойстик</text>
+<text x="455.5" y="747.5" text-anchor="middle" font-size="15">KY-023 (XS3)</text>
+<path class="wire" d="M456 707 V660" marker-end="url(#arr)"/>
+<text x="463" y="688" text-anchor="start" font-size="14" font-style="italic">X, Y, SW</text>
+</svg>
